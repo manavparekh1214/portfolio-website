@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #1F1F1F #050505;
+}
+
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #1F1F1F;
+  border-radius: 3px;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-geist-sans), sans-serif;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 50%, #A0A0A0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-primary {
+    @apply bg-premium-accent text-premium-dark-bg font-semibold px-6 py-3 rounded-sm transition-all duration-200 hover:bg-premium-accent-light hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border border-premium-border text-premium-text-secondary px-6 py-3 rounded-sm transition-all duration-200 hover:border-premium-accent hover:text-premium-text-primary;
+  }
+
+  .card {
+    @apply bg-premium-card-bg border border-premium-border rounded-sm p-6 transition-all duration-300 hover:bg-premium-card-hover hover:border-premium-accent/30;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-widest text-premium-text-muted uppercase;
+  }
+
+  .nav-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(5, 5, 5, 0.85);
+  }
+
+  .glow {
+    box-shadow: 0 0 30px rgba(192, 192, 192, 0.08);
+  }
+
+  .glow-strong {
+    box-shadow: 0 0 60px rgba(192, 192, 192, 0.15);
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, #C0C0C0, transparent) 1;
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
